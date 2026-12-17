@@ -1,0 +1,66 @@
+.lux {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--night);
+}
+
+/* photos: circle reveal plus slow zoom */
+.lux-photo { position: absolute; inset: 0; visibility: hidden; }
+.lux-photo img { object-fit: cover; }
+.lux-photo.was { visibility: visible; z-index: 1; }
+.lux-photo.on { visibility: visible; z-index: 2; animation: reveal-light 1.6s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.lux-photo.on img, .lux-photo.was img { animation: zoom 9s ease-out both; }
+@keyframes reveal-light { from { clip-path: circle(0% at 78% 32%); } to { clip-path: circle(150% at 78% 32%); } }
+@keyframes zoom { from { transform: scale(1.18); } to { transform: scale(1); } }
+
+.lux::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3) 65%, rgba(0, 0, 0, 0.15));
+}
+
+/* text */
+.lux-body { position: relative; z-index: 4; width: 100%; padding-top: 150px; padding-bottom: 32px; color: #fff; }
+.lux-text h1 { max-width: 13ch; font-size: clamp(44px, 7vw, 100px); }
+.lux-text h1 span { display: inline-block; white-space: pre; animation: rise 0.8s ease-out both; }
+.lux-text p { margin: 20px 0 28px; max-width: 44ch; color: #fff; font-size: clamp(19px, 2vw, 23px); animation: rise 0.8s 0.8s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+
+/* labels with progress line */
+.lux-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+.lux-nav button {
+  padding: 0 0 8px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  font: 700 17px var(--d);
+  text-align: left;
+  cursor: pointer;
+}
+.lux-nav button[aria-current="true"] { color: #fff; }
+.lux-nav i { display: block; height: 4px; margin-bottom: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.lux-nav i::after { content: ""; display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.lux-nav button[aria-current="true"] i { animation: hold 7s linear; }
+.lux-nav button[aria-current="true"] i::after { animation: fill 7s linear forwards; }
+@keyframes hold { to { opacity: 1; } }
+@keyframes fill { to { transform: scaleX(1); } }
+.paused .lux-nav i, .paused .lux-nav i::after { animation-play-state: paused; }
+
+.lux-pause { display: block; margin: 8px 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 12px; cursor: pointer; }
+
+/* names strip */
+.tick { overflow: hidden; background: var(--gold); color: var(--night); padding: 16px 0; font: 800 24px var(--d); white-space: nowrap; }
+.tick div { display: inline-block; animation: slide 40s linear infinite; }
+.tick span { margin: 0 24px; }
+.tick span::after { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--night); margin-left: 48px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-photo, .lux-photo img, .lux-text *, .lux-nav i, .lux-nav i::after, .tick div { animation: none !important; }
+}

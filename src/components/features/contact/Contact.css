@@ -1,0 +1,12 @@
+.ci {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 26px;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+}
+.ci b { font: 800 22px var(--d); overflow-wrap: anywhere; }
+
+html[data-theme="light"] .ci { box-shadow: inset 0 0 0 1px #dde3c3; }

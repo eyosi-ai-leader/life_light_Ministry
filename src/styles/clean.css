@@ -1,0 +1,49 @@
+/* Clean light theme: neutral surfaces, gold only for actions */
+html[data-theme="light"] {
+  --line: #e7e8e3;
+  --soft: #f8f8f6;
+  --body: #4d5047;
+}
+
+html[data-theme="light"] body :is(.hero, .ph, .sec.dark, footer) {
+  background: #fff;
+  color: var(--ink);
+}
+html[data-theme="light"] body :is(.leaf, .q) { background: var(--soft); color: var(--ink); }
+html[data-theme="light"] body .q :is(p, small) { color: var(--ink); }
+html[data-theme="light"] body .ph { border-bottom: 1px solid var(--line); }
+html[data-theme="light"] body .ph::after { display: none; }
+html[data-theme="light"] body .ph h1 { color: var(--ink); }
+html[data-theme="light"] body .hero em { color: var(--olive); }
+
+/* cards */
+html[data-theme="light"] body :is(.t, .panel, .band, .ci, .cm li, .pgl li, .faq details) {
+  background: #fff !important;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+html[data-theme="light"] body :is(.t, .panel, .band) p { color: var(--body); }
+html[data-theme="light"] body .panel h2 { color: var(--ink) !important; }
+
+/* scrolling names strip */
+html[data-theme="light"] body .tick {
+  background: #fff;
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+}
+html[data-theme="light"] body .tick span::after { background: var(--gold); }
+
+/* engaging but quiet */
+.t, .ci, .pgl li { transition: transform 0.2s, border-color 0.2s; }
+html[data-theme="light"] body :is(.t, .ci, .pgl li):hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+.faq details[open] p { animation: reveal 0.25s ease-out; }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .t, .ci, .pgl li { transition: none; }
+  .faq details[open] p { animation: none; }
+}

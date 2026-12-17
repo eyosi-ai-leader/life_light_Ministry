@@ -1,0 +1,14 @@
+/* Brand colors sampled from the logo: olive #737A3A, gold #FDB913 */
+:root {
+  --olive: #737a3a;
+  --moss: #4b5126;
+  --night: #1a1f0e;
+  --gold: #fdb913;
+  --amber: #e39a00;
+  --paper: #f6f7ee;
+  --leaf: #e6ebd0;
+  --ink: #1d2210;
+  --body: #4a5236;
+  --d: var(--font-montserrat), system-ui, sans-serif;
+  --b: var(--font-figtree), system-ui, sans-serif;
+}

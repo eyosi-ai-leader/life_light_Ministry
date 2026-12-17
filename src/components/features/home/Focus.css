@@ -1,0 +1,30 @@
+.focus { padding: 90px 0; }
+.drop .t { height: 100%; }
+
+/* pinned 3D drop on larger screens */
+@media (min-width: 901px) and (min-height: 540px) and (prefers-reduced-motion: no-preference) {
+  .focus { height: 300vh; padding: 0; }
+  .focus-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 84px;
+    overflow: hidden;
+  }
+  .focus h2 { font-size: clamp(30px, 6vh, 56px); }
+  .focus .bento { perspective: 1200px; gap: 14px; }
+  .focus .drop {
+    --p: 0;
+    opacity: var(--p);
+    transform-origin: top center;
+    transform:
+      translateY(calc((1 - var(--p)) * -55vh))
+      rotateX(calc((1 - var(--p)) * -80deg))
+      rotateZ(calc((1 - var(--p)) * 6deg));
+  }
+  .focus .t { min-height: 0; padding: 22px 26px; gap: 8px; box-shadow: 0 18px 40px rgba(29, 34, 16, 0.12); }
+  .focus .t p { font-size: 16px; line-height: 1.5; }
+  .focus .t h3 { font-size: clamp(20px, 3.6vh, 28px); }
+}

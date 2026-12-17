@@ -1,0 +1,29 @@
+/* Olive quote band */
+.q {
+  padding: clamp(72px, 10vw, 150px) 0;
+  background: var(--olive);
+  color: #fff;
+  text-align: center;
+}
+.q p {
+  color: #fff;
+  margin: 0 auto;
+  font: 800 clamp(30px, 5vw, 66px) / 1.1 var(--d);
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+.q small { display: block; margin-top: 26px; font-size: 18px; color: #f1f4d8; }
+
+/* Gold donate band */
+.band {
+  border-radius: 40px;
+  background: var(--gold);
+  color: var(--night);
+  padding: clamp(36px, 6vw, 80px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+.band p { color: #3a2d05; }

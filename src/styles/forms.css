@@ -1,0 +1,17 @@
+/* Form fields */
+label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="number"],
+textarea {
+  font: inherit;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  border: 2px solid #c9d0ac;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+}

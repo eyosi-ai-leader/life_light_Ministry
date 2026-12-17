@@ -1,0 +1,18 @@
+/* Pill buttons used for tabs and filters */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 2px solid var(--olive);
+  background: none;
+  color: inherit;
+  font: 600 15px var(--d);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"],
+.chip[aria-selected="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--night);
+}

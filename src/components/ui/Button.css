@@ -1,0 +1,22 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 99px;
+  font: 600 17px var(--b);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.gold { background: var(--gold); color: var(--night); }
+.gold:hover { background: #ffd25e; }
+.out { border-color: currentColor; background: none; color: inherit; }
+.ol { background: var(--olive); color: #fff; }
+.ol:hover { background: var(--moss); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

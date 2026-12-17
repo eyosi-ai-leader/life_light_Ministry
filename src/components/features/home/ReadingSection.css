@@ -1,0 +1,36 @@
+/* Large centered sentence that lights up word by word while you scroll */
+.rdsec { position: relative; height: 230vh; }
+
+.rdin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 90px; /* navbar space */
+}
+.rdin .stack { align-items: center; text-align: center; gap: 28px !important; }
+.rdin .btn { align-self: center !important; }
+
+.big {
+  font-family: var(--d);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+.rd {
+  max-width: none;
+  font-size: clamp(32px, 5vw, 68px); /* same large size as before */
+  text-wrap: balance;
+  color: var(--paper);
+}
+.rd span { color: #3d4232; transition: color 0.4s; }
+.rd span.on { color: var(--paper); }
+.rd span.k.on { color: var(--gold); }
+
+/* light theme: white background, grey words turn dark */
+html[data-theme="light"] .rdsec.dark { background: #fff; }
+html[data-theme="light"] .rd span { color: #d5d6d1; }
+html[data-theme="light"] .rd span.on { color: var(--ink); }
+html[data-theme="light"] .rd span.k.on { color: #b87800; }

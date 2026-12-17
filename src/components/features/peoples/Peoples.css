@@ -1,0 +1,133 @@
+/* Focus page: clean white profile card, one-chapter-at-a-time reader, prayer cards */
+.pe { background: #fff; }
+#pe-detail,
+#pe-reader { scroll-margin-top: 100px; }
+.pe-list { margin: 0; padding: 0; list-style: none; }
+
+/* profile card */
+.pe-profile {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  overflow: hidden;
+  border: 1px solid #e7e8e3;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(29, 34, 16, 0.08);
+  animation: pe-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pe-photo {
+  position: relative;
+  min-height: 380px;
+  background: linear-gradient(135deg, #fff, #f1f3e4);
+}
+.pe-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(28px, 4vw, 56px);
+}
+.pe-kicker { font: 700 13px var(--d); letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive); }
+.pe-info h2 { font-size: clamp(40px, 5.6vw, 76px); line-height: 0.98; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
+.pe-region {
+  padding: 6px 16px;
+  border: 2px solid var(--gold);
+  border-radius: 99px;
+  font: 600 14px var(--d);
+  color: var(--ink);
+}
+.pe-info > p { font-size: 20px; line-height: 1.5; max-width: 40ch; }
+
+.pe-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin: 0; }
+.pe-facts div {
+  padding: 14px 16px;
+  border: 1px solid #e7e8e3;
+  border-top: 3px solid var(--gold);
+  border-radius: 18px;
+  background: #fff;
+}
+.pe-facts dt { font: 700 11px var(--d); letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); }
+.pe-facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+
+@keyframes pe-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* reader */
+.pe-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 28px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #e7e8e3;
+  border-radius: 40px;
+  background: #fff;
+}
+.pe-panel { animation: pe-slide 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes pe-slide { from { opacity: 0; transform: translateX(36px); } }
+
+/* text flows in two columns so pages stay short */
+.pe-text { column-count: 2; column-gap: 56px; }
+.pe-text p { max-width: none; margin: 0 0 18px; }
+.pe-text p:first-child { font-size: 20px; line-height: 1.55; font-weight: 500; color: var(--ink); }
+.pe-text.need {
+  column-count: 1;
+  padding: 28px 32px;
+  border: 1px solid #e7e8e3;
+  border-left: 6px solid var(--gold);
+  border-radius: 24px;
+}
+.pe-text.need p { font-size: 20px; line-height: 1.55; color: var(--ink); }
+
+/* prayer cards */
+.pe-meter { display: flex; flex-direction: column; gap: 10px; max-width: 360px; font: 700 15px var(--d); color: var(--ink); }
+.pe-track { height: 8px; overflow: hidden; border-radius: 99px; background: #eceee3; }
+.pe-track i { display: block; height: 100%; background: var(--gold); transition: width 0.4s; }
+
+.pe-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.pe-pr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 22px;
+  border: 2px solid #e7e8e3;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 17px/1.45 var(--b);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.pe-pr:hover { border-color: var(--gold); transform: translateY(-3px); }
+.pe-pr[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); }
+.pe-tick {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font: 700 15px var(--d);
+}
+.pe-pr[aria-pressed="true"] .pe-tick { background: var(--night); border-color: var(--night); color: var(--gold); }
+.pe-thanks { font: 700 20px var(--d); color: var(--ink); }
+
+.pe-soon { padding: 18px 22px; border: 2px dashed #c9d0ac; border-radius: 20px; }
+.pe-nav { padding-top: 8px; }
+
+@media (max-width: 900px) {
+  .pe-profile { grid-template-columns: 1fr; border-radius: 32px; }
+  .pe-photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .pe-text { column-count: 1; }
+  .pe-reader { border-radius: 32px; }
+}
+@media (max-width: 520px) {
+  .pe-facts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-profile, .pe-panel { animation: none; }
+  .pe-pr, .pe-track i { transition: none; }
+}

@@ -1,0 +1,92 @@
+/* scroll progress bar */
+#bar {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0;
+}
+
+/* floating pill navbar */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 18px;
+  border-radius: 99px;
+  background: rgba(246, 247, 238, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 30px rgba(26, 31, 14, 0.14);
+}
+.nav img { height: 60px; width: auto; display: block; }
+
+.links { display: flex; gap: 2px; align-items: center; margin-left: auto; }
+.links a { padding: 9px 14px; border-radius: 99px; font: 600 14px var(--d); }
+.links a:hover,
+.links a[aria-current] { background: var(--leaf); }
+.links a.g { background: var(--gold); margin-left: 6px; }
+
+.menu {
+  display: none;
+  background: var(--gold);
+  border: 0;
+  border-radius: 99px;
+  min-height: 46px;
+  padding: 0 20px;
+  font: 700 14px var(--d);
+  cursor: pointer;
+}
+
+/* dark / light toggle */
+.tg {
+  flex: none;
+  margin-left: 8px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--olive);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s;
+}
+.tg:hover { background: var(--leaf); }
+.tg svg { width: 22px; height: 22px; fill: currentColor; }
+.tg .mo { display: none; }
+
+/* light mode */
+html[data-theme="light"] .nav { background: rgba(255, 255, 255, 0.94); }
+html[data-theme="light"] .tg .su { display: none; }
+html[data-theme="light"] .tg .mo { display: block; }
+
+@media (max-width: 960px) {
+  .menu { display: block; margin-left: auto; }
+  .links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--paper);
+    border-radius: 28px;
+    padding: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  }
+  .links.open { display: flex; }
+  .links a { padding: 14px 18px; }
+  html[data-theme="light"] .links { background: #fff; }
+}

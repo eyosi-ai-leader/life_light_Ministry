@@ -1,0 +1,49 @@
+.bloom { position: relative; height: 360vh; }
+.bloom-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 84px;
+  overflow: hidden;
+}
+.bloom-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; width: 100%; }
+.bloom h2 { font-size: clamp(30px, 6vh, 56px); }
+.bloom-count strong { display: block; font: 800 clamp(64px, 16vh, 140px) / 1 var(--d); color: var(--amber); }
+.bloom-count span { font-size: 20px; }
+
+.bloom-sun { position: relative; justify-self: center; width: min(100%, 80vh, 640px); aspect-ratio: 1; }
+.bloom-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 185, 19, 0.55), rgba(253, 185, 19, 0.18) 45%, transparent 70%);
+  transform: scale(calc(0.2 + var(--grow) * 1.05));
+  transition: transform 0.9s ease-out;
+}
+.bloom-sun svg { position: relative; width: 100%; height: 100%; overflow: visible; animation: turn 80s linear infinite; }
+.bloom-sun circle {
+  fill: var(--gold);
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 0.4s, transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.bloom-sun circle.lit { opacity: 1; transform: scale(1); }
+.bloom-sun circle:first-child { fill: var(--amber); filter: drop-shadow(0 0 18px var(--gold)); }
+.bloom-sun.done .bloom-glow { animation: burst 2.4s ease-in-out infinite alternate; }
+
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes burst { to { opacity: 0.6; transform: scale(1.4); } }
+
+@media (max-width: 820px) {
+  .bloom-grid { grid-template-columns: 1fr; gap: 12px; }
+  .bloom-sun { width: min(100%, 38svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom { height: auto; }
+  .bloom-stage { position: static; height: auto; padding: 90px 0; }
+  .bloom-sun svg, .bloom-sun.done .bloom-glow { animation: none; }
+  .bloom-sun circle { transition: none; transition-delay: 0s !important; }
+}
