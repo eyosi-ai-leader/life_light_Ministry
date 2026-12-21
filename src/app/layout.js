@@ -1,4 +1,4 @@
-import { Montserrat, Figtree } from "next/font/google";
+import { Montserrat, Figtree, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -18,6 +18,12 @@ const figtree = Figtree({
   display: "swap",
 });
 
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-ethiopic",
+  display: "swap",
+});
+
 export const metadata = {
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
@@ -32,7 +38,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${figtree.variable}`}
+      className={`${montserrat.variable} ${figtree.variable} ${ethiopic.variable}`}
       suppressHydrationWarning
     >
       <head>

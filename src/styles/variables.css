@@ -9,6 +9,6 @@
   --leaf: #e6ebd0;
   --ink: #1d2210;
   --body: #4a5236;
-  --d: var(--font-montserrat), system-ui, sans-serif;
-  --b: var(--font-figtree), system-ui, sans-serif;
+   --d: var(--font-montserrat), var(--font-ethiopic), system-ui, sans-serif;
+  --b: var(--font-figtree), var(--font-ethiopic), system-ui, sans-serif;
 }
