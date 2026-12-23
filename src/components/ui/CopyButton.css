@@ -1,0 +1,19 @@
+.copy-btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--olive);
+  background: transparent;
+  border: 1.5px solid var(--olive);
+  border-radius: 999px;
+  padding: 4px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.copy-btn:hover { background: var(--olive); color: #fff; }
+.copy-btn:focus-visible { outline: 3px solid var(--olive); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn { transition: none; }
+}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import CopyButton from "@/components/ui/CopyButton";
 import "./NewsArticle.css";
 
 export default function NewsArticle({ post }) {
@@ -19,7 +20,10 @@ export default function NewsArticle({ post }) {
               {post.details.map((d) => (
                 <div key={d.label}>
                   <dt>{d.label}</dt>
-                  <dd>{d.value}</dd>
+                  <dd>
+                    <span>{d.value}</span>
+                    {d.copy && <CopyButton text={d.copy} />}
+                  </dd>
                 </div>
               ))}
             </dl>

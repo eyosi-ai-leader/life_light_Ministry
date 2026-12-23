@@ -15,7 +15,7 @@
 .post dl { margin: 0; }
 .post dl div { padding: 14px 0; border-top: 1px solid var(--leaf); }
 .post dt { color: var(--olive); font-size: 15px; font-weight: 600; }
-.post dd { margin: 0; }
+.post dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
 @media (max-width: 820px) {
   .post { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 120px; }
