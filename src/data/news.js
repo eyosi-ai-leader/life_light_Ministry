@@ -1,5 +1,6 @@
 // The newest post goes first: the Home page shows the first three.
 // Card colour is used only when a post has no image.
+// A detail with a "copy" value gets a copy button that copies that value.
 export const newsItems = [
   {
     id: "fruitful-practices",
@@ -17,6 +18,11 @@ export const newsItems = [
       { label: "የስልጠናው ቀን", value: "ጥር 4፡5፡6" },
       { label: "የስልጠናው ቦታ", value: "ቢሾፍቱ ገሊላ ማዕከል" },
       { label: "መመዝገቢያ", value: "8,000 (3 ቀን የመኝታ፣ ምግብ፣ እና የማቴሪያል)" },
+      {
+        label: "የባንክ አካውንት",
+        value: "Life and Light Ministry; Hibret Bank: 6120713890219017",
+        copy: "6120713890219017",
+      },
       { label: "ለበለጠ መረጃ", value: "+251 91 055 9648" },
     ],
     register: { label: "ለመመዝገብ", href: "https://forms.cloud.microsoft/r/JpjCv0qqMA?origin=lprLink" },
