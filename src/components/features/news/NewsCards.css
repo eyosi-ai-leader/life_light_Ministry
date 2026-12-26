@@ -1,16 +1,40 @@
 .news {
   display: grid;
   /* auto-fill keeps a single card at card width instead of stretching it */
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 56px 40px;
+  align-items: start;
 }
-.news a { display: flex; flex-direction: column; gap: 12px; }
-.news i, .news img { border-radius: 28px; display: block; transition: transform 0.2s; }
-.news i { aspect-ratio: 4 / 3; }
-.news img { width: 100%; height: auto; }
-.news a:hover i, .news a:hover img { transform: scale(0.98); }
-.news b { color: var(--olive); font-size: 15px; }
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* The picture is shown as it is: no frame, no background, no border */
+.news-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  transition: transform 0.2s;
+}
+.news-card i {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+}
+.news-card:hover img { transform: scale(0.98); }
+
+.news-card b { color: var(--olive); font-size: 15px; margin-top: 6px; }
+.news-card h3, .news-card p { margin: 0; }
+.news-card p { line-height: 1.7; }
+
+@media (max-width: 640px) {
+  .news { gap: 40px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .news i, .news img { transition: none; }
+  .news-card img { transition: none; }
 }

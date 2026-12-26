@@ -3,6 +3,36 @@
 // A detail with a "copy" value gets a copy button that copies that value.
 export const newsItems = [
   {
+    id: "join-telegram",
+    category: "Telegram",
+    lang: "am",
+    color: "#4B5126",
+    image: "/images/news/GCPE.jpg", // add a graphic here if you make one
+    date: "ይቀላቀሉን",
+    title: "በቴሌግራም ይቀላቀሉን",
+    summary: "የጸሎት ካርዶችን፣ ዜናዎችንና የስልጠና ማስታወቂያዎችን ለማግኘት የቴሌግራም ቻናላችንን ይቀላቀሉ።",
+    body: [
+      "የLife and Light Ministry የቴሌግራም ቻናልን በመቀላቀል የጸሎት ካርዶችን፣ የስልጠና ማስታወቂያዎችንና ወቅታዊ ዜናዎችን ከመጀመሪያው ያግኙ።",
+      "ወንጌል ላልደረሳቸው ሕዝቦች በጸሎትና በአገልግሎት ከእኛ ጋር ይተባበሩ።",
+    ],
+    register: { label: "ቴሌግራም ይቀላቀሉ", href: "https://t.me/llmgcpe" },
+  },
+  {
+    id: "christmas-prayer",
+    category: "Prayer",
+    lang: "am",
+    color: "#4B5126",
+    image: "/images/news/christmas-prayer.jpg",
+    date: "ታሕሳስ 19–28",
+    title: "አዳኝ ተወልዷል!",
+    summary: "በዚህ የክርስቶስ ልደት መታሰቢያ ሰሞን ለ10 ቀናት በሚለቀቁ የጸሎት ካርዶች እንጸልያለን።",
+    body: [
+      "በዚህ የክርስቶስ ልደት መታሰቢያ በዓል ሰሞን ከዚህ በፊት እንደምናደርገው ለተከታታይ ቀናት የምንጸልይ ይሆናል። ይህም በአለማችን ከ3 ቢሊዮን በላይ ሕዝቦች ይህን የአዳኛቸውን መወለድ ዜና አልደረሳቸውም፤ አልሰሙምም። ይህ እውነት ነው!",
+      "ከፊታችን ሰኞ ጀምሮ እስከ ረቡዕ (ታሕሳስ 19 እስከ 28) ድረስ ለ10 ቀናት በሚለቀቁ የጸሎት ካርዶች መሰረት ባለንበት የምንጸልይ ይሆናል።",
+      "መልካም የክርስቶስ ልደት መታሰቢያ የልደት ወቅት ይሁን!",
+    ],
+  },
+  {
     id: "fruitful-practices",
     category: "Training",
     lang: "am",
