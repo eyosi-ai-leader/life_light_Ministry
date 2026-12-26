@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Clock from "@/components/ui/Clock";
+import SocialIcons from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/config/site";
 import "./Footer.css";
 
@@ -40,6 +41,7 @@ export default function Footer() {
               style={{ width: 150, height: "auto" }}
             />
             <p>Disciple making movements among the unreached in the Horn and East Africa.</p>
+            <SocialIcons />
             <Clock />
           </div>
 
